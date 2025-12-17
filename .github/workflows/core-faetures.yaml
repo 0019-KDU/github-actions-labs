@@ -12,3 +12,21 @@ jobs:
       - name: Print Hello Message
         run: |
           echo "Hello from inline bash!"
+
+  say-hello-inline-python:
+    name: Run Inline Python Step
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Print Hello Message
+        run: |
+          python3 -c "print('Hello from inline python!')"
+
+  say-hello-action:
+    name: Run Action Step
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/hello-world-javascript-action@v1
+        with:
+          who-to-greet: "Action User"
