@@ -1,10 +1,14 @@
-name: Step Types
+name: Step Types - Inline Bash
 
 on:
   workflow_dispatch:
 
 jobs:
   say-hello-inline-bash:
+    name: Run Inline Bash Step
     runs-on: ubuntu-24.04
+
     steps:
-      - run: echo "Hello from inline bash!"  
+      - name: Print Hello Message
+        run: |
+          echo "Hello from inline bash!"
